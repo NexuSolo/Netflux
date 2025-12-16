@@ -1,4 +1,4 @@
-/* Global Styles with Tailwind CSS */
+/* Global Styles - Netflix Premium for TV */
 
 @import "tailwindcss";
 
@@ -11,57 +11,138 @@
 html, body {
   height: 100%;
   width: 100%;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  background: #0d0d0d;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: #e0e0e0;
+  color: #ffffff;
+  overflow: hidden;
 }
 
 app-root {
   display: block;
   height: 100%;
   width: 100%;
+  overflow: hidden;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+:root {
+  --netflux-bg: #0d0d0d;
+  --netflux-max-width: 1280px;
 }
 
-::-webkit-scrollbar-track {
-  background: #16213e;
+.app-shell {
+  @apply min-h-screen w-full flex flex-col gap-10 overflow-hidden;
+  padding: 3rem 5rem;
+  background-color: var(--netflux-bg);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #0f3460;
-  border-radius: 4px;
+.page-header {
+  @apply w-full max-w-6xl mx-auto text-center flex flex-col items-center justify-center gap-4 mb-10;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #533483;
+.section-wrapper {
+  @apply w-full max-w-[1440px] mx-auto my-8 px-4;
 }
 
-/* Custom components */
+.results-section {
+  @apply flex-1 w-full overflow-y-auto px-4;
+}
+
+.results-wrapper {
+  @apply w-full mx-auto flex flex-col gap-10 px-4;
+  max-width: var(--netflux-max-width);
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3rem;
+  justify-items: stretch;
+  align-items: start;
+}
+
+.pagination-row {
+  @apply flex items-center justify-center gap-8 px-4;
+  margin: 2rem 0;
+}
+
+.empty-state-card {
+  @apply mx-auto max-w-3xl px-6 py-12;
+}
+
+/* Netflix Premium Components */
 .card {
-  @apply bg-gradient-to-br from-[#0f3460] to-[#16213e] rounded-lg shadow-lg border border-[#533483]/30 p-4 transition-all duration-300 ease-in-out hover:shadow-xl hover:border-[#533483]/60;
+  @apply bg-[#1a1a1a] rounded-lg border border-[#2a2a2a] p-10 transition-all duration-300 ease-in-out;
+}
+
+.card-tv-focusable {
+  @apply focus-visible:outline-none;
+}
+
+.card-tv-focusable:focus-visible {
+  box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.25), 0 0 20px rgba(229, 9, 20, 0.5);
+  border-color: #e50914;
 }
 
 .btn-primary {
-  @apply px-6 py-2 bg-gradient-to-r from-[#533483] to-[#0f3460] text-white font-semibold rounded-lg shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:from-[#6b4ca3] hover:to-[#1a4d7a] active:scale-95;
+  @apply px-12 py-5 bg-[#e50914] text-white font-bold rounded-lg transition-all duration-300 ease-in-out text-2xl shadow-lg uppercase tracking-wider;
 }
 
 .btn-secondary {
-  @apply px-6 py-2 bg-transparent border-2 border-[#533483] text-[#e0b0ff] font-semibold rounded-lg transition-all duration-300 ease-in-out hover:bg-[#533483]/20 active:scale-95;
+  @apply px-12 py-5 bg-transparent border-3 border-white text-white font-bold rounded-lg transition-all duration-300 ease-in-out text-2xl uppercase tracking-wider;
+}
+
+.btn-secondary:focus-visible,
+.btn-primary:focus-visible {
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
+  transform: scale(1.03);
 }
 
 .input-field {
-  @apply w-full px-4 py-2 bg-[#0f3460] border-2 border-[#533483]/30 rounded-lg text-white placeholder-gray-400 transition-all duration-300 ease-in-out focus:outline-none focus:border-[#533483] focus:ring-2 focus:ring-[#533483]/50;
+  @apply w-full px-6 py-5 bg-[#232323] border-2 border-[#3a3a3a] rounded-lg text-white text-2xl placeholder-[#888888] transition-all duration-300 ease-in-out focus:outline-none focus:border-[#e50914] focus:ring-2 focus:ring-[#e50914]/30;
 }
 
 .section-title {
-  @apply text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#e0b0ff] to-[#00d4ff];
+  @apply text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#e50914] to-[#ff4444] tracking-tighter;
+}
+
+.torrent-title {
+  @apply text-4xl font-bold text-white transition-colors line-clamp-2 leading-snug;
 }
 
 .text-muted {
-  @apply text-gray-400;
+  @apply text-[#999999];
+}
+
+.stat-label {
+  @apply text-2xl font-semibold text-[#999999];
+}
+
+.stat-value {
+  @apply text-3xl font-bold;
+}
+
+.results-scroll-container {
+  max-height: calc(4 * 750px + 3 * 3rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  @apply px-2 sm:px-4 pb-6 rounded-3xl;
+}
+
+.results-scroll-container::-webkit-scrollbar {
+  width: 20px;
+}
+
+.results-scroll-container::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 10px;
+}
+
+.results-scroll-container::-webkit-scrollbar-thumb {
+  background: #e50914;
+  border-radius: 10px;
+  border: 3px solid #1a1a1a;
+}
+
+.results-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #f20917;
 }

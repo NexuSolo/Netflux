@@ -1,128 +1,137 @@
-<div class="min-h-screen bg-gradient-to-br from-[#1a1a2e] to-[#16213e] p-6">
-  <!-- Header -->
-  <div class="max-w-7xl mx-auto mb-8">
-    <h1 class="section-title mb-2">Netflux</h1>
-    <p class="text-muted">Découvrez et téléchargez vos torrents préférés</p>
-  </div>
-
-  <!-- Search Section -->
-  <div class="max-w-7xl mx-auto mb-8">
-    <div class="card">
-      <h2 class="text-xl font-semibold text-[#e0b0ff] mb-4">Rechercher des torrents</h2>
-      
-      <div class="space-y-4">
-        <!-- Search Query -->
-        <div>
-          <label class="block text-sm font-medium text-[#e0b0ff] mb-2">
-            Rechercher
-          </label>
-          <input 
-            type="text" 
-            [field]="Yggform.q"
-            placeholder="Entrez le titre d'un film, série..."
-            class="input-field"
-          >
-        </div>
-
-        <!-- Season and Episode -->
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-medium text-[#e0b0ff] mb-2">
-              Saison
-            </label>
-            <input 
-              type="number" 
-              [field]="Yggform.season"
-              placeholder="Ex: 1"
-              class="input-field"
-            >
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-[#e0b0ff] mb-2">
-              Épisode
-            </label>
-            <input 
-              type="number" 
-              [field]="Yggform.episode"
-              placeholder="Ex: 1"
-              class="input-field"
-            >
-          </div>
-        </div>
-
-        <!-- Submit Button -->
-        <button 
-          (click)="onSubmit()"
-          class="btn-primary w-full mt-6"
-        >
-          🔍 Rechercher
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Results Section -->
-  <div class="max-w-7xl mx-auto">
-    @if (YggResult().length > 0) {
-      <div>
-        <h2 class="section-title mb-6">Résultats de recherche</h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          @for (item of YggResult(); track item.id) {
-            <div class="card group cursor-pointer">
-              <div class="mb-4">
-                <h3 class="text-lg font-semibold text-white group-hover:text-[#e0b0ff] transition-colors line-clamp-2">
-                  {{ item.title }}
-                </h3>
-              </div>
-
-              <!-- Stats -->
-              <div class="space-y-2 mb-4 text-sm">
-                <div class="flex justify-between items-center">
-                  <span class="text-muted">Taille:</span>
-                  <span class="text-[#00d4ff] font-semibold">
-                    {{ formatSize(item.size) }}
-                  </span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="text-muted">Seeders:</span>
-                  <span class="text-green-400 font-semibold">{{ item.seeders }}</span>
-                </div>
-                <div class="flex justify-between items-center">
-                  <span class="text-muted">Leechers:</span>
-                  <span class="text-orange-400 font-semibold">{{ item.leechers }}</span>
-                </div>
-                @if (item.downloads !== null) {
-                  <div class="flex justify-between items-center">
-                    <span class="text-muted">Téléchargements:</span>
-                    <span class="text-blue-400 font-semibold">{{ item.downloads }}</span>
-                  </div>
-                }
-                <div class="flex justify-between items-center">
-                  <span class="text-muted">Date:</span>
-                  <span class="text-[#e0b0ff] font-semibold">
-                    {{ formatDate(item.uploaded_at) }}
-                  </span>
-                </div>
-              </div>
-
-              <!-- Download Button -->
-              <a 
-                [routerLink]="[item.id]"
-                class="btn-primary w-full block text-center text-sm"
-              >
-                ⬇️ Voir les détails
-              </a>
-            </div>
-          }
-        </div>
-      </div>
-    } @else {
-      <div class="card text-center py-12">
-        <p class="text-muted text-lg">
-          Aucun résultat. Effectuez une recherche pour commencer.
+<div class="app-shell">
+    <!-- Header -->
+    <header class="page-header">
+        <h1 class="section-title mb-6">Netflux</h1>
+        <p class="text-muted text-4xl font-light leading-snug">
+            Découvrez et téléchargez vos torrents préférés
         </p>
-      </div>
-    }
-  </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="section-wrapper">
+        <div class="card">
+            <h2 class="text-6xl font-bold text-white mb-12">Rechercher</h2>
+
+            <div class="space-y-12">
+                <!-- Search Query -->
+                <div>
+                    <label class="block text-3xl font-bold text-white mb-6">
+                        Titre
+                    </label>
+                    <input type="text" [field]="Yggform.q" placeholder="Film, série, documentaire..."
+                        class="input-field">
+                </div>
+
+                <!-- Season and Episode -->
+                <div class="grid grid-cols-2 gap-16">
+                    <div>
+                        <label class="block text-3xl font-bold text-white mb-6">
+                            Saison
+                        </label>
+                        <input type="number" [field]="Yggform.season" placeholder="0" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-3xl font-bold text-white mb-6">
+                            Épisode
+                        </label>
+                        <input type="number" [field]="Yggform.episode" placeholder="0" class="input-field">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button (click)="onSubmit()" class="btn-primary w-full mt-12">
+                    Lancer la recherche
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section">
+        @if (YggResult().length > 0) {
+        <div class="results-wrapper">
+            <div class="flex items-center justify-between mb-4 px-4">
+                <h2 class="section-title mb-0">Résultats trouvés</h2>
+                <span class="text-3xl text-[#999999] font-semibold">
+                    Page {{ apiPage() }}
+                </span>
+            </div>
+
+            <!-- Scrollable Container with Fixed Height for 4 items -->
+            <div class="results-scroll-container mb-4">
+                <div class="results-grid px-4">
+                    @for (item of YggResult(); track item.id) {
+                    <div class="card group cursor-pointer hover:scale-105 transform">
+                        <div class="mb-8">
+                            <h3 class="torrent-title">
+                                {{ item.title }}
+                            </h3>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="space-y-6 mb-10 border-t border-[#2a2a2a] pt-8">
+                            <div class="flex justify-between items-center">
+                                <span class="stat-label">Taille</span>
+                                <span class="stat-value text-white">
+                                    {{ formatSize(item.size) }}
+                                </span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="stat-label">Seeders</span>
+                                <span class="stat-value text-[#31ef3f]">{{ item.seeders }}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="stat-label">Leechers</span>
+                                <span class="stat-value text-[#ff6b6b]">{{ item.leechers }}</span>
+                            </div>
+                            @if (item.downloads !== null) {
+                            <div class="flex justify-between items-center">
+                                <span class="stat-label">Dl</span>
+                                <span class="stat-value text-[#4ecdc4]">{{ item.downloads }}</span>
+                            </div>
+                            }
+                            <div class="flex justify-between items-center">
+                                <span class="stat-label">Date</span>
+                                <span class="stat-value text-white">
+                                    {{ formatDate(item.uploaded_at) }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Download Button -->
+                        <a [routerLink]="[item.id]" class="btn-primary w-full block text-center">
+                            Détails
+                        </a>
+                    </div>
+                    }
+                </div>
+            </div>
+
+            <!-- API Pagination -->
+            <div class="pagination-row">
+                @if (apiPage() > 1) {
+                    <button (click)="previousPage()" class="btn-secondary">
+                        Précédent
+                    </button>
+                }
+                
+                <span class="text-3xl font-bold text-white">
+                    Page {{ apiPage() }}
+                </span>
+                
+                @if (hasMoreResults()) {
+                    <button (click)="nextPage()" class="btn-secondary">
+                        Suivant
+                    </button>
+                }
+            </div>
+        </div>
+        } @else {
+        <div class="card empty-state-card text-center py-32">
+            <p class="text-muted text-5xl font-light">
+                Aucun résultat. Effectuez une recherche pour commencer.
+            </p>
+        </div>
+        }
+    </section>
 </div>

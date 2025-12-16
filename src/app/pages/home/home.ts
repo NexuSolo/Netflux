@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { form, Field } from '@angular/forms/signals';
 import { YggService } from '../../services/ygg.service';
 import { TorrentResult } from '../../models/torrent-result';
@@ -17,6 +17,8 @@ export class Home {
   YggModel = signal({q: '', episode: 0, season: 0});
   Yggform = form(this.YggModel);
   YggResult = signal<TorrentResult[]>([]);
+  apiPage = signal(1);
+  hasMoreResults = computed(() => this.YggResult().length === 25);
 
   constructor() {
     effect(() => {
@@ -26,9 +28,34 @@ export class Home {
 
   onSubmit() {
     const formValue = this.Yggform().value();
-    firstValueFrom(this.yggService.getTorrents({q: formValue.q, episode: formValue.episode, season: formValue.season})).then(results => {
+    this.apiPage.set(1);
+    this.loadPage(1);
+  }
+
+  loadPage(page: number) {
+    const formValue = this.Yggform().value();
+    firstValueFrom(
+      this.yggService.getTorrents({
+        q: formValue.q, 
+        episode: formValue.episode, 
+        season: formValue.season,
+        page: page
+      })
+    ).then(results => {
       this.YggResult.set(results);
     });
+  }
+
+  nextPage() {
+    this.apiPage.update(p => p + 1);
+    this.loadPage(this.apiPage());
+  }
+
+  previousPage() {
+    if (this.apiPage() > 1) {
+      this.apiPage.update(p => p - 1);
+      this.loadPage(this.apiPage());
+    }
   }
 
   /**
