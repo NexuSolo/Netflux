@@ -1,59 +1,77 @@
 # Netflux
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
+Application Angular pour TV LG webOS. Ce projet est une application web construite avec [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0 et packagée pour deployment sur téléviseurs LG webOS.
 
-## Development server
+## Prérequis
 
-To start a local development server, run:
+- **Node.js 24** (par défaut pour le développement)
+- **Node.js 16** (requis uniquement pour l'installation sur TV avec `ares-install`)
+- npm
+
+## Serveur de développement
+
+Pour démarrer le serveur de développement local :
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Une fois le serveur lancé, ouvrez votre navigateur et naviguez vers `http://localhost:4200/`. L'application se rechargera automatiquement lors de chaque modification des fichiers source.
 
-## Code scaffolding
+## Build
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Pour compiler le projet en version de production :
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Les artefacts compilés seront stockés dans le répertoire `dist/`. Le build de production optimise l'application pour la performance.
 
-## Running unit tests
+## Package
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Pour packager l'application pour TV LG webOS :
 
 ```bash
-ng e2e
+npm run package
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Cela génère le fichier `.ipk` prêt pour le deployment : `fr.nexusolo.app_1.0.0_all.ipk`
 
-## Additional Resources
+## Installation sur TV
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Pour installer l'application sur votre TV LG webOS :
+
+1. **Installez les outils webOS avec Node.js 16** :
+
+```bash
+# Basculer vers Node 16
+volta install node@16
+
+# Installer les outils webOS
+npm install -g @webos-tools/cli
+```
+
+2. **Installez l'application** :
+
+```bash
+ares-install --device TV .\fr.nexusolo.app_1.0.0_all.ipk
+```
+
+> **Note** : Assurez-vous d'avoir Node.js 16 actif lors de l'utilisation de `ares-install`. Vous pouvez revenir à Node.js 24 après avec `volta install node@24`.
+
+## Tests
+
+Pour exécuter les tests unitaires :
+
+```bash
+npm test
+```
+
+## Structure du projet
+
+- `src/` - Code source de l'application
+- `public/` - Fichiers publics et ressources
+- `dist/` - Build compilé (généré après `ng build`)
+- `angular.json` - Configuration Angular
+- `tsconfig.json` - Configuration TypeScript
