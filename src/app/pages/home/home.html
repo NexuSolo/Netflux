@@ -1,0 +1,128 @@
+<div class="min-h-screen bg-gradient-to-br from-[#1a1a2e] to-[#16213e] p-6">
+  <!-- Header -->
+  <div class="max-w-7xl mx-auto mb-8">
+    <h1 class="section-title mb-2">Netflux</h1>
+    <p class="text-muted">Découvrez et téléchargez vos torrents préférés</p>
+  </div>
+
+  <!-- Search Section -->
+  <div class="max-w-7xl mx-auto mb-8">
+    <div class="card">
+      <h2 class="text-xl font-semibold text-[#e0b0ff] mb-4">Rechercher des torrents</h2>
+      
+      <div class="space-y-4">
+        <!-- Search Query -->
+        <div>
+          <label class="block text-sm font-medium text-[#e0b0ff] mb-2">
+            Rechercher
+          </label>
+          <input 
+            type="text" 
+            [field]="Yggform.q"
+            placeholder="Entrez le titre d'un film, série..."
+            class="input-field"
+          >
+        </div>
+
+        <!-- Season and Episode -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-[#e0b0ff] mb-2">
+              Saison
+            </label>
+            <input 
+              type="number" 
+              [field]="Yggform.season"
+              placeholder="Ex: 1"
+              class="input-field"
+            >
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-[#e0b0ff] mb-2">
+              Épisode
+            </label>
+            <input 
+              type="number" 
+              [field]="Yggform.episode"
+              placeholder="Ex: 1"
+              class="input-field"
+            >
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button 
+          (click)="onSubmit()"
+          class="btn-primary w-full mt-6"
+        >
+          🔍 Rechercher
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Section -->
+  <div class="max-w-7xl mx-auto">
+    @if (YggResult().length > 0) {
+      <div>
+        <h2 class="section-title mb-6">Résultats de recherche</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          @for (item of YggResult(); track item.id) {
+            <div class="card group cursor-pointer">
+              <div class="mb-4">
+                <h3 class="text-lg font-semibold text-white group-hover:text-[#e0b0ff] transition-colors line-clamp-2">
+                  {{ item.title }}
+                </h3>
+              </div>
+
+              <!-- Stats -->
+              <div class="space-y-2 mb-4 text-sm">
+                <div class="flex justify-between items-center">
+                  <span class="text-muted">Taille:</span>
+                  <span class="text-[#00d4ff] font-semibold">
+                    {{ formatSize(item.size) }}
+                  </span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-muted">Seeders:</span>
+                  <span class="text-green-400 font-semibold">{{ item.seeders }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-muted">Leechers:</span>
+                  <span class="text-orange-400 font-semibold">{{ item.leechers }}</span>
+                </div>
+                @if (item.downloads !== null) {
+                  <div class="flex justify-between items-center">
+                    <span class="text-muted">Téléchargements:</span>
+                    <span class="text-blue-400 font-semibold">{{ item.downloads }}</span>
+                  </div>
+                }
+                <div class="flex justify-between items-center">
+                  <span class="text-muted">Date:</span>
+                  <span class="text-[#e0b0ff] font-semibold">
+                    {{ formatDate(item.uploaded_at) }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Download Button -->
+              <a 
+                [routerLink]="[item.id]"
+                class="btn-primary w-full block text-center text-sm"
+              >
+                ⬇️ Voir les détails
+              </a>
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="card text-center py-12">
+        <p class="text-muted text-lg">
+          Aucun résultat. Effectuez une recherche pour commencer.
+        </p>
+      </div>
+    }
+  </div>
+</div>

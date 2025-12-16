@@ -1,4 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global Styles with Tailwind CSS */
 
 @import "tailwindcss";
 
@@ -11,12 +11,57 @@
 html, body {
   height: 100%;
   width: 100%;
-  background-color: #ffffff;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #e0e0e0;
 }
 
 app-root {
   display: block;
   height: 100%;
   width: 100%;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #16213e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0f3460;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #533483;
+}
+
+/* Custom components */
+.card {
+  @apply bg-gradient-to-br from-[#0f3460] to-[#16213e] rounded-lg shadow-lg border border-[#533483]/30 p-4 transition-all duration-300 ease-in-out hover:shadow-xl hover:border-[#533483]/60;
+}
+
+.btn-primary {
+  @apply px-6 py-2 bg-gradient-to-r from-[#533483] to-[#0f3460] text-white font-semibold rounded-lg shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:from-[#6b4ca3] hover:to-[#1a4d7a] active:scale-95;
+}
+
+.btn-secondary {
+  @apply px-6 py-2 bg-transparent border-2 border-[#533483] text-[#e0b0ff] font-semibold rounded-lg transition-all duration-300 ease-in-out hover:bg-[#533483]/20 active:scale-95;
+}
+
+.input-field {
+  @apply w-full px-4 py-2 bg-[#0f3460] border-2 border-[#533483]/30 rounded-lg text-white placeholder-gray-400 transition-all duration-300 ease-in-out focus:outline-none focus:border-[#533483] focus:ring-2 focus:ring-[#533483]/50;
+}
+
+.section-title {
+  @apply text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#e0b0ff] to-[#00d4ff];
+}
+
+.text-muted {
+  @apply text-gray-400;
 }
